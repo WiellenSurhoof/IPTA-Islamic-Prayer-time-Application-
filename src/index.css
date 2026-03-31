@@ -1,0 +1,214 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+@import "tailwindcss";
+@import "flowbite-react/plugin/tailwindcss";
+@source "../.flowbite-react/class-list.json";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root,
+:root[data-theme="light"] {
+  --bg-app: #f7f1e5;
+  --bg-card: #fffdfa;
+  --highlight: #c79a3d;
+  --accent: #7b4f1c;
+  --text: #3e2a18;
+  --text-muted: rgba(94, 67, 42, 0.72);
+  --border: rgba(170, 124, 49, 0.2);
+  --card-inner: rgba(242, 223, 191, 0.35);
+  --glow: rgba(199, 154, 61, 0.14);
+  --glow-strong: rgba(199, 154, 61, 0.28);
+  --glow-orb: rgba(214, 174, 94, 0.24);
+  --glow-orb-2: rgba(123, 79, 28, 0.12);
+}
+
+:root[data-theme="dark"] {
+  --bg-app: #040b1d;
+  --bg-card: #0a1630;
+  --highlight: #19dcc8;
+  --accent: #5a7cff;
+  --text: #eaf7ff;
+  --text-muted: rgba(186, 205, 228, 0.8);
+  --border: rgba(25, 220, 200, 0.24);
+  --card-inner: rgba(8, 26, 56, 0.75);
+  --glow: rgba(25, 220, 200, 0.2);
+  --glow-strong: rgba(25, 220, 200, 0.45);
+  --glow-orb: rgba(19, 97, 255, 0.22);
+  --glow-orb-2: rgba(25, 220, 200, 0.18);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background: var(--bg-app);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-bg {
+  background:
+    radial-gradient(960px 480px at 50% -8%, var(--glow-orb), transparent 62%),
+    radial-gradient(680px 320px at 90% 100%, var(--glow-orb-2), transparent 65%),
+    var(--bg-app);
+}
+
+.card-surface {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), transparent 40%), var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+}
+
+html[data-theme="light"] .card-surface {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(255, 247, 232, 0.95) 70%);
+  border-color: rgba(183, 138, 62, 0.24);
+  box-shadow:
+    0 14px 34px rgba(87, 58, 23, 0.09),
+    0 2px 0 rgba(255, 255, 255, 0.75) inset;
+}
+
+html[data-theme="dark"] .card-surface {
+  background: linear-gradient(160deg, rgba(31, 110, 255, 0.1), rgba(10, 22, 48, 0.75) 35%), var(--bg-card);
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(25, 220, 200, 0.08) inset;
+}
+
+.glow-edge {
+  box-shadow: 0 0 0 1px var(--border), 0 0 40px var(--glow);
+}
+
+html[data-theme="light"] .glow-edge {
+  box-shadow:
+    0 0 0 1px rgba(183, 138, 62, 0.24),
+    0 16px 34px rgba(199, 154, 61, 0.16);
+}
+
+.select-field {
+  background: var(--card-inner);
+  border: 1px solid var(--border);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23edc963' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.25rem;
+}
+
+html[data-theme="light"] .select-field {
+  background-color: rgba(255, 250, 241, 0.92);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23a06c2e' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  color: var(--text);
+}
+
+html[data-theme="light"] .select-field:focus {
+  border-color: rgba(160, 108, 46, 0.55);
+  box-shadow: 0 0 0 4px rgba(199, 154, 61, 0.16);
+}
+
+html[data-theme="dark"] .select-field {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2319dcc8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  box-shadow: 0 0 0 1px rgba(25, 220, 200, 0.08) inset;
+}
+
+.btn-theme {
+  background: linear-gradient(135deg, var(--highlight), var(--accent));
+  color: var(--bg-app);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px var(--glow);
+}
+
+html[data-theme="light"] .btn-theme {
+  color: #fff7ea;
+  border-color: rgba(141, 95, 37, 0.3);
+  box-shadow:
+    0 10px 24px rgba(166, 120, 45, 0.25),
+    0 1px 0 rgba(255, 255, 255, 0.2) inset;
+}
+
+html[data-theme="light"] .btn-theme:hover {
+  filter: saturate(1.05);
+  transform: translateY(-1px);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.45s ease-out both;
+}
+
+.table-wrap {
+  max-height: min(56vh, 520px);
+  overflow-y: auto;
+}
+
+html[data-theme="light"] .table-wrap {
+  background: rgba(255, 253, 248, 0.9);
+}
+
+html[data-theme="light"] .table-wrap::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html[data-theme="light"] .table-wrap::-webkit-scrollbar-thumb {
+  background: rgba(167, 121, 48, 0.4);
+  border-radius: 999px;
+}
+
+.skeleton {
+  background-color: color-mix(in oklab, var(--card-inner) 78%, white 8%);
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    color-mix(in oklab, var(--highlight) 24%, transparent) 45%,
+    transparent 100%
+  );
+  animation: shimmer 1.25s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (max-width: 640px) {
+  .table-wrap {
+    max-height: 50vh;
+  }
+}
